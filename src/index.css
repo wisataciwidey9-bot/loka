@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-forest-950: #112419;
+  --color-forest-900: #1B3826;
+  --color-forest-800: #234832;
+  --color-forest-700: #2E5E41;
+  --color-forest-600: #3D7A55;
+  --color-forest-100: #E5EFE8;
+  --color-forest-50: #F2F7F3;
+
+  --color-cream-50: #FCFBF8;
+  --color-cream-100: #FAF7F2;
+  --color-cream-200: #F0EADF;
+  --color-cream-300: #E2D7C5;
+
+  --color-wood-700: #6B4A2E;
+  --color-wood-600: #855D3A;
+  --color-wood-500: #A3754C;
+  --color-wood-200: #E8D9C8;
+
+  --color-ink-900: #1E241E;
+  --color-ink-700: #3B443B;
+  --color-ink-500: #5E685E;
+
+  --color-wa-600: #1C7C47;
+  --color-wa-700: #166338;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream-100);
+    color: var(--color-ink-900);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
