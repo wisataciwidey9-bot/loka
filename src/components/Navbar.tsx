@@ -22,7 +22,7 @@ export default function Navbar() {
   }, []);
 
   const waHref = buildWaUrl(
-    'Halo Admin CV Villa Ciwidey, saya ingin konsultasi penginapan & paket wisata di Ciwidey.'
+    'Halo Admin LOKA Villa & Getaway Ciwidey (mitra resmi CV Villa Ciwidey), saya ingin konsultasi penginapan & paket wisata di Ciwidey.'
   );
 
   return (
@@ -40,7 +40,7 @@ export default function Navbar() {
         >
           <img
             src="/assets/catalog/logo.png"
-            alt="Logo CV Villa Ciwidey"
+            alt="Logo LOKA Villa & Getaway Ciwidey"
             referrerPolicy="no-referrer"
             className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-white/40"
           />

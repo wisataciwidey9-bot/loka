@@ -64,7 +64,7 @@ export default function VillaDetailModal({
   if (!villa) return null;
 
   const waHref = buildWaUrl(
-    `Halo Admin CV Villa Ciwidey, saya ingin cek ketersediaan & harga untuk *${villa.name}* (${villa.location}). Mohon info lebih lanjut, terima kasih!`
+    `Halo Admin LOKA Villa & Getaway Ciwidey (mitra resmi CV Villa Ciwidey), saya ingin cek ketersediaan & harga untuk *${villa.name}* (${villa.location}). Mohon info lebih lanjut, terima kasih!`
   );
 
   const hasMultiple = villa.images.length > 1;
@@ -79,7 +79,7 @@ export default function VillaDetailModal({
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[94svh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-cream-50 shadow-2xl sm:max-h-[90svh] sm:rounded-2xl"
+        className="relative flex max-h-[94svh] w-full max-w-5xl flex-col overflow-hidden rounded-t-2xl bg-cream-50 shadow-2xl sm:max-h-[92svh] sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-cream-300 bg-white px-5 py-4 sm:px-6">
@@ -108,12 +108,12 @@ export default function VillaDetailModal({
         <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-6 sm:py-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-cream-200 sm:aspect-[4/4]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-forest-950">
                 <img
                   src={activeImage}
                   alt={`${villa.name} foto ${activeIndex + 1}`}
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain transition-all duration-300"
                 />
                 {hasMultiple && (
                   <>
@@ -126,7 +126,7 @@ export default function VillaDetailModal({
                         )
                       }
                       aria-label="Foto sebelumnya"
-                      className="absolute top-1/2 left-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-forest-950/65 text-white transition-colors hover:bg-forest-950/90"
+                      className="absolute top-1/2 left-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-forest-950/75 text-white transition-colors hover:bg-forest-950"
                     >
                       <ChevronLeft className="h-5 w-5" />
                     </button>
@@ -136,39 +136,51 @@ export default function VillaDetailModal({
                         setActiveIndex((i) => (i + 1) % villa.images.length)
                       }
                       aria-label="Foto berikutnya"
-                      className="absolute top-1/2 right-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-forest-950/65 text-white transition-colors hover:bg-forest-950/90"
+                      className="absolute top-1/2 right-3 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-forest-950/75 text-white transition-colors hover:bg-forest-950"
                     >
                       <ChevronRight className="h-5 w-5" />
                     </button>
-                    <span className="absolute right-3 bottom-3 rounded-md bg-forest-950/70 px-2.5 py-1 text-xs font-medium text-white tabular-nums">
+                    <span className="absolute right-3 bottom-3 rounded-md bg-forest-950/80 px-2.5 py-1 text-xs font-medium text-white tabular-nums">
                       {activeIndex + 1} / {villa.images.length}
+                    </span>
+                    <span className="absolute bottom-3 left-3 rounded-md bg-forest-950/80 px-2.5 py-1 text-[11px] font-medium text-cream-100">
+                      Foto Asli Katalog
                     </span>
                   </>
                 )}
               </div>
 
               {hasMultiple && (
-                <div className="mt-3 grid grid-cols-5 gap-2">
-                  {villa.images.map((img, idx) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      aria-label={`Lihat foto ${idx + 1}`}
-                      className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-all ${
-                        idx === activeIndex
-                          ? 'border-forest-800 opacity-100'
-                          : 'border-transparent opacity-65 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={img}
-                        alt={`Thumbnail ${villa.name} ${idx + 1}`}
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover"
-                      />
-                    </button>
-                  ))}
+                <div className="mt-3">
+                  <div className="mb-2 flex items-center justify-between text-xs text-ink-500">
+                    <span className="font-medium text-forest-900">
+                      Galeri Lengkap ({villa.images.length} Foto)
+                    </span>
+                    <span>Klik foto untuk memperbesar</span>
+                  </div>
+                  <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
+                    {villa.images.map((img, idx) => (
+                      <button
+                        key={`${img}-${idx}`}
+                        type="button"
+                        onClick={() => setActiveIndex(idx)}
+                        aria-label={`Lihat foto ${idx + 1}`}
+                        className={`relative aspect-square overflow-hidden rounded-lg border-2 bg-cream-200 transition-all ${
+                          idx === activeIndex
+                            ? 'border-forest-800 opacity-100 ring-1 ring-forest-800/30'
+                            : 'border-transparent opacity-70 hover:opacity-100'
+                        }`}
+                      >
+                        <img
+                          src={img}
+                          alt={`Thumbnail ${villa.name} ${idx + 1}`}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

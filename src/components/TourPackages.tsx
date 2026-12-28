@@ -1,7 +1,11 @@
-import { MessageCircle } from 'lucide-react';
-import { TOUR_PACKAGES, buildWaUrl } from '../data/catalog';
+import { Images, MessageCircle } from 'lucide-react';
+import { TOUR_PACKAGES, type TourPackage, buildWaUrl } from '../data/catalog';
 
-export default function TourPackages() {
+interface TourPackagesProps {
+  onSelectTour: (tour: TourPackage) => void;
+}
+
+export default function TourPackages({ onSelectTour }: TourPackagesProps) {
   return (
     <section
       id="paket-wisata"
@@ -20,7 +24,7 @@ export default function TourPackages() {
           <p className="max-w-md text-sm leading-relaxed text-ink-500">
             Lengkapi momen menginap Anda bersama keluarga, komunitas, atau
             perusahaan dengan pilihan aktivitas outdoor resmi di jalur kebun teh
-            dan sungai alami Ciwidey.
+            dan sungai alami Ciwidey. Klik foto untuk melihat galeri lengkap.
           </p>
         </div>
 
@@ -30,28 +34,30 @@ export default function TourPackages() {
             return (
               <article
                 key={pkg.id}
-                className="flex flex-col overflow-hidden rounded-xl border border-cream-300 bg-white transition-shadow duration-300 hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-xl border border-cream-300 bg-white transition-shadow duration-300 hover:shadow-md"
               >
-                <div className="grid grid-cols-5 gap-1 bg-cream-200">
-                  <div className="col-span-3 aspect-[4/3] overflow-hidden">
-                    <img
-                      src={pkg.images[0]}
-                      alt={`${pkg.name} di Ciwidey`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="col-span-2 aspect-[4/3] overflow-hidden sm:aspect-auto">
-                    <img
-                      src={pkg.images[1] ?? pkg.images[0]}
-                      alt={`Suasana ${pkg.name}`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => onSelectTour(pkg)}
+                  aria-label={`Lihat galeri ${pkg.images.length} foto ${pkg.name}`}
+                  className="relative aspect-square w-full cursor-pointer overflow-hidden bg-cream-200 text-left focus:outline-none"
+                >
+                  <img
+                    src={pkg.images[0]}
+                    alt={`${pkg.name} di Ciwidey`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent"
+                  />
+                  <span className="absolute right-3.5 bottom-3 inline-flex items-center gap-1.5 rounded-md bg-forest-950/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-xs tabular-nums">
+                    <Images className="h-3.5 w-3.5" />
+                    {pkg.images.length} foto
+                  </span>
+                </button>
 
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs font-semibold tracking-wider text-wood-600 uppercase">
@@ -105,15 +111,23 @@ export default function TourPackages() {
                     </p>
                   )}
 
-                  <div className="mt-auto pt-6">
+                  <div className="mt-auto grid grid-cols-1 gap-2.5 pt-6 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => onSelectTour(pkg)}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-forest-800/30 bg-cream-50 px-4 py-3 text-sm font-semibold text-forest-900 transition-colors hover:border-forest-800 hover:bg-forest-50"
+                    >
+                      <Images className="h-4 w-4 shrink-0" />
+                      <span>Lihat Galeri</span>
+                    </button>
                     <a
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-wa-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-wa-700"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-wa-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-wa-700"
                     >
                       <MessageCircle className="h-4 w-4 shrink-0" />
-                      <span>Pesan Paket via WhatsApp</span>
+                      <span>Pesan via WA</span>
                     </a>
                   </div>
                 </div>

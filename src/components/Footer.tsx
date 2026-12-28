@@ -1,7 +1,8 @@
 import { Clock, MapPin, MessageCircle, ShieldCheck } from 'lucide-react';
 import {
-  BRAND_NAME,
+  BRAND_FULL_NAME,
   BRAND_TAGLINE,
+  PARTNER_LEGAL_NAME,
   TRUST_BADGE_FULL,
   WHATSAPP_DISPLAY,
   buildWaUrl,
@@ -9,7 +10,7 @@ import {
 
 export default function Footer() {
   const waHref = buildWaUrl(
-    'Halo Admin CV Villa Ciwidey, saya ingin menanyakan ketersediaan penginapan atau paket wisata.'
+    'Halo Admin LOKA Villa & Getaway Ciwidey (mitra resmi CV Villa Ciwidey), saya ingin menanyakan ketersediaan penginapan atau paket wisata.'
   );
 
   return (
@@ -23,13 +24,13 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <img
                 src="/assets/catalog/logo.png"
-                alt="Logo CV Villa Ciwidey"
+                alt={`Logo ${BRAND_FULL_NAME}`}
                 referrerPolicy="no-referrer"
                 className="h-11 w-11 rounded-full object-cover ring-1 ring-white/25"
               />
               <div>
                 <p className="font-display text-xl font-semibold text-white">
-                  {BRAND_NAME}
+                  {BRAND_FULL_NAME}
                 </p>
                 <p className="text-xs tracking-[0.1em] text-cream-200/80 uppercase">
                   {BRAND_TAGLINE}
@@ -133,8 +134,8 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-cream-200/65 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {BRAND_NAME}. Seluruh hak cipta
-            dilindungi.
+            © {new Date().getFullYear()} {BRAND_FULL_NAME} · Bekerjasama resmi
+            dengan {PARTNER_LEGAL_NAME}.
           </p>
           <p>
             Hanya lakukan transaksi melalui admin resmi {WHATSAPP_DISPLAY}.

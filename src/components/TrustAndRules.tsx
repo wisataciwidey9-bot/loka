@@ -1,5 +1,10 @@
 import { ShieldCheck } from 'lucide-react';
-import { TRUST_BADGE_FULL, TRUST_PILLARS, GENERAL_RULES } from '../data/catalog';
+import {
+  BRAND_FULL_NAME,
+  GENERAL_RULES,
+  TRUST_BADGE_FULL,
+  TRUST_PILLARS,
+} from '../data/catalog';
 
 export default function TrustAndRules() {
   return (
@@ -12,7 +17,7 @@ export default function TrustAndRules() {
                 Jaminan Kepercayaan
               </p>
               <h2 className="font-display mt-2 text-3xl leading-tight font-semibold tracking-tight text-white sm:text-4xl">
-                Mengapa Memilih CV Villa Ciwidey?
+                Mengapa Memilih {BRAND_FULL_NAME}?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-cream-100/85 sm:text-base">
                 Liburan bersama keluarga maupun rombongan seharusnya dimulai

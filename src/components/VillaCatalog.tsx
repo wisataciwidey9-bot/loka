@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BedDouble, MapPin, MessageCircle, Users } from 'lucide-react';
+import { BedDouble, Images, MapPin, MessageCircle, Users } from 'lucide-react';
 import {
   CATEGORY_OPTIONS,
   VILLAS,
@@ -49,9 +49,9 @@ export default function VillaCatalog({ onSelectVilla }: VillaCatalogProps) {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-ink-500">
-            Seluruh foto berasal dari unit asli di kawasan Ciwidey &amp;
-            Rancabali. Tarif sewa dapat berubah sesuai tanggal weekday, weekend,
-            atau high season—cek langsung via WhatsApp admin resmi.
+            Klik <strong>Lihat Detail</strong> pada setiap unit untuk membuka
+            galeri lengkap minimal 10 foto. Tarif sewa menyesuaikan tanggal
+            weekday, weekend, atau high season—cek langsung via WhatsApp resmi.
           </p>
         </div>
 
@@ -91,32 +91,41 @@ export default function VillaCatalog({ onSelectVilla }: VillaCatalogProps) {
         <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {filteredVillas.map((villa) => {
             const waUrl = buildWaUrl(
-              `Halo Admin CV Villa Ciwidey, saya ingin cek harga & ketersediaan untuk *${villa.name}*. Terima kasih!`
+              `Halo Admin LOKA Villa & Getaway Ciwidey (mitra resmi CV Villa Ciwidey), saya ingin cek harga & ketersediaan untuk *${villa.name}*. Terima kasih!`
             );
             return (
               <article
                 key={villa.id}
                 className="group flex flex-col overflow-hidden rounded-xl border border-cream-300/90 bg-white transition-shadow duration-300 hover:shadow-md"
               >
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-cream-200">
+                <button
+                  type="button"
+                  onClick={() => onSelectVilla(villa)}
+                  className="relative aspect-square w-full cursor-pointer overflow-hidden bg-cream-200 text-left focus:outline-none"
+                  aria-label={`Buka detail dan ${villa.images.length} foto ${villa.name}`}
+                >
                   <img
                     src={villa.images[0]}
                     alt={`${villa.name} — ${villa.location}`}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 to-transparent"
                   />
-                  <span className="absolute bottom-3 left-3.5 text-xs font-medium tracking-wide text-white/95">
+                  <span className="absolute bottom-3 left-3.5 right-20 truncate text-xs font-medium tracking-wide text-white/95">
                     {villa.typeLabel}
                     {villa.unitAvailability
                       ? ` · ${villa.unitAvailability}`
                       : ''}
                   </span>
-                </div>
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-forest-950/75 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-xs tabular-nums">
+                    <Images className="h-3 w-3" />
+                    {villa.images.length} foto
+                  </span>
+                </button>
 
                 <div className="flex flex-1 flex-col p-5">
                   <div className="flex items-start justify-between gap-2">
